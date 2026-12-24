@@ -32,7 +32,7 @@ Initial release of Session Studio for OpenCode Desktop.
 - **Active project scope:** hub default lists active projects that have root sessions, with an **Active (N) / All (N)** scope toggle; archived, empty and temp-path projects carry badges and remain available under All.
 - **Subagent run readability:** expanded branches cap at 20 child rows with a `Show 50 more subagents` step; root rows show top agent counts, failed/interrupted/working rollups and per-child status icons using session `outcome` and busy/idle timestamps.
 - **Server RPC contract:** `src/rpc.ts` (`@opencode/plugin/rpc`) registers `suggest`; `src/suggest.ts` holds the shared 52-icon list, free-model list, prompt builder, JSON parser, local fallback and error helpers; package export `./rpc` added.
-- **Docs and metadata:** README, MIT LICENSE, THIRD_PARTY_NOTICES and this changelog.
+- **Docs and metadata:** README, MIT LICENSE, THIRD_PARTY_NOTICES and this changelog; source at [github.com/NobleChicken97/opencode-session-studio](https://github.com/NobleChicken97/opencode-session-studio) and published on npm as [`opencode-session-studio`](https://www.npmjs.com/package/opencode-session-studio).
 
 ### Changed
 
