@@ -33,7 +33,7 @@ Initial release of Session Studio for OpenCode Desktop.
 - **Subagent run readability:** expanded branches cap at 20 child rows with a `Show 50 more subagents` step; root rows show top agent counts, failed/interrupted/working rollups and per-child status icons using session `outcome` and busy/idle timestamps.
 - **Server RPC contract:** `src/rpc.ts` (`@opencode/plugin/rpc`) registers `suggest`; `src/suggest.ts` holds the shared 52-icon list, free-model list, prompt builder, JSON parser, local fallback and error helpers; package export `./rpc` added.
 - **Docs and metadata:** README, MIT LICENSE, THIRD_PARTY_NOTICES and this changelog; source at [github.com/NobleChicken97/opencode-session-studio](https://github.com/NobleChicken97/opencode-session-studio) and published on npm as [`opencode-session-studio`](https://www.npmjs.com/package/opencode-session-studio).
-- **CI and automated npm releases:** GitHub Actions CI runs tests and `npm pack --dry-run`; pushing a `v*` tag verifies the tag matches `package.json` and publishes with provenance through npm Trusted Publishing (OIDC), with no npm token stored in the repository.
+- **CI and automated npm releases:** GitHub Actions CI runs tests and `npm pack --dry-run`; pushing a `v*` tag verifies the tag matches `package.json` and publishes with provenance through npm Trusted Publishing (OIDC), with no npm token stored in the repository. A second workflow mirrors each release to GitHub Packages as `@noblechicken97/opencode-session-studio` using `GITHUB_TOKEN` (`packages: write`).
 
 ### Changed
 

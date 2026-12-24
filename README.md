@@ -35,6 +35,16 @@ opencode plugin add opencode-session-studio
 
 Or add `"opencode-session-studio"` to the `plugins` array in `opencode.jsonc`. Then approve or enable Session Studio when OpenCode Desktop asks. The package includes `skill/SKILL.md` and the server plugin registers the `session-naming` skill automatically, so published installs need no separate skill copy.
 
+### Install from GitHub Packages (mirror)
+
+The package is also mirrored to GitHub Packages as `@noblechicken97/opencode-session-studio`. GitHub's npm registry requires authentication even for public packages. After logging in to GitHub's npm registry and pointing the scope at it:
+
+```sh
+npm login --registry=https://npm.pkg.github.com
+npm config set @noblechicken97:registry https://npm.pkg.github.com
+opencode plugin add @noblechicken97/opencode-session-studio
+```
+
 ### Install from GitHub (alternative)
 
 Clone the repository and run the install script:
@@ -155,7 +165,7 @@ npm run pack:check       # npm pack --dry-run
 
 ### Publishing (maintainers)
 
-Releases are published automatically by GitHub Actions when a `v*` tag is pushed. `.github/workflows/publish.yml` uses npm Trusted Publishing (GitHub OIDC) with `npm publish --provenance --access public`, so no npm token or OTP is stored in the repository. Configure `NobleChicken97/opencode-session-studio` + workflow `publish.yml` as a trusted publisher on npm before the first automated release.
+Releases are published automatically by GitHub Actions when a `v*` tag is pushed. `.github/workflows/publish.yml` uses npm Trusted Publishing (GitHub OIDC) with `npm publish --provenance --access public`, so no npm token or OTP is stored in the repository. Configure `NobleChicken97/opencode-session-studio` + workflow `publish.yml` as a trusted publisher on npm before the first automated release. `.github/workflows/publish-github-packages.yml` mirrors the same release to GitHub Packages as `@noblechicken97/opencode-session-studio` using the workflow's built-in `GITHUB_TOKEN` (`packages: write`), and can also be run manually from the Actions tab.
 
 Before tagging:
 

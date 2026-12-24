@@ -1,0 +1,33 @@
+name: Publish to GitHub Packages
+
+# Mirrors the package to GitHub's npm registry as a scoped package. Uses the
+# workflow's built-in GITHUB_TOKEN with packages: write; no extra secret needed.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Publish scoped mirror to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm pkg set name="@noblechicken97/opencode-session-studio"
+          npm pkg set publishConfig.registry="https://npm.pkg.github.com"
+          npm publish --registry=https://npm.pkg.github.com --access public
