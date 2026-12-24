@@ -2,7 +2,7 @@
 
 A project, session and subagent hub for OpenCode Desktop, with custom icons and colors, renaming, pinning, archiving, hiding, confirmed deletion, and a session-naming tool.
 
-Open source under the [MIT License](LICENSE): [GitHub](https://github.com/NobleChicken97/opencode-session-studio) · [npm](https://www.npmjs.com/package/opencode-session-studio)
+Open source under the [MIT License](LICENSE): [github.com/NobleChicken97/opencode-session-studio](https://github.com/NobleChicken97/opencode-session-studio)
 
 Session Studio is an OpenCode plugin with two halves:
 
@@ -23,21 +23,13 @@ Session Studio is an OpenCode plugin with two halves:
 
 ## Install
 
-### Install from npm
+### Install from GitHub (available now)
 
-Install the published package with the OpenCode CLI:
-
-```sh
-opencode plugin add opencode-session-studio
-```
-
-Or add `"opencode-session-studio"` to the `plugins` array in `opencode.jsonc`. Then approve or enable Session Studio when OpenCode Desktop asks. The package includes `skill/SKILL.md` and the server plugin registers the `session-naming` skill automatically, so published installs need no separate skill copy.
-
-### Local development install
-
-From the project directory:
+Clone the repository and run the install script:
 
 ```sh
+git clone https://github.com/NobleChicken97/opencode-session-studio.git
+cd opencode-session-studio
 node scripts/install.mjs
 ```
 
@@ -49,6 +41,16 @@ Then:
 2. On first run, approve or enable Session Studio when the app asks. The app lists where the plugin came from and the capability it requests (`server-write`). Approval is tied to the SHA-256 hash of the plugin files, so editing a file makes the app ask again.
 3. Settings > Extensions > Plugins (with the app's own server selected) lists the plugin, lets you switch its desktop UI off, or reload it.
 4. Changes under watched config directories reload automatically. Restart OpenCode Desktop if the new plugin folder is not picked up.
+
+### Install from npm (once published)
+
+The 0.1.0 npm package is prepared; npm publishing requires the maintainer's one-time password. Once the package is live on npm, install it with the OpenCode CLI:
+
+```sh
+opencode plugin add opencode-session-studio
+```
+
+Or add `"opencode-session-studio"` to the `plugins` array in `opencode.jsonc`. Then approve or enable Session Studio when OpenCode Desktop asks. The package includes `skill/SKILL.md` and the server plugin registers the `session-naming` skill automatically, so published installs need no separate skill copy.
 
 ## Usage
 
