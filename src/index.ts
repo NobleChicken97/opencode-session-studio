@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
-import { Plugin } from "@opencode/plugin"
 import {
   extractFirstUserText,
   needsPolish,
@@ -109,7 +108,9 @@ function eventPayload(event: any): { sessionID?: string; title?: string } {
   return { sessionID: data.sessionID, title: data.title }
 }
 
-export default Plugin.define({
+// The host treats a plugin definition as a plain object (`Plugin.define` is identity);
+// keeping the runtime import out of the published package avoids shipping its CLI dependency tree.
+export default {
   id: PLUGIN_ID,
   async setup(ctx: any) {
     // Skill: lets the model discover session-naming even when the package is installed with
@@ -259,4 +260,4 @@ export default Plugin.define({
       }
     }
   },
-})
+}

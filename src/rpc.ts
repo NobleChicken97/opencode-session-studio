@@ -1,7 +1,15 @@
-import { Rpc } from "@opencode/plugin/rpc"
 import { PICK_ICONS } from "./suggest.ts"
 
-export const SessionStudioRpc = Rpc.define({
+/** Same reserved-error check as `Rpc.define`; avoids a runtime dependency on the CLI package. */
+function defineRpc<T extends { methods: Record<string, { errors?: Record<string, unknown> }> }>(definition: T): T {
+  const reserved = Object.values(definition.methods)
+    .flatMap((method) => Object.keys(method.errors ?? {}))
+    .find((name) => name.startsWith("rpc."))
+  if (reserved) throw new Error(`RPC error names starting with "rpc." are reserved: ${reserved}`)
+  return definition
+}
+
+export const SessionStudioRpc = defineRpc({
   id: "session-studio",
   methods: {
     suggest: {

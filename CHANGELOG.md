@@ -4,6 +4,18 @@ All notable changes to Session Studio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-25
+
+### Fixed
+
+- Removed `@opencode/plugin` from runtime imports and package dependencies: `src/index.ts` exports a plain plugin definition and `src/rpc.ts` exports a plain RPC definition with the same local reserved-error-name check. `npm audit` and `npm audit --omit=dev` now report **0 vulnerabilities** (previously 16 vulnerabilities including high `tar`, all from `@opencode/plugin`). `@opencode/plugin` is no longer needed at all; only `typescript` and `@types/node` remain dev dependencies.
+- Expanded `tests/server.test.mjs` to call the real `plugin.setup`: verifies skill/tool/RPC registration and disposal, root-session rename validation and subagent skipping, `session.renamed` title polishing, a valid model suggestion, and local RPC fallback using the fixed `palette` icon rule (56 tests).
+
+### Added
+
+- README **Manual hub check** recorded against OpenCode Desktop **1.1.1** with bundled server CLI `2.6.7`: pin/unpin, hide/restore, and confirmed deletion of a root with subagent child, using throwaway sessions that were cleaned up afterward.
+- CI runs `npm audit --omit=dev` alongside typecheck, tests, and pack dry-run.
+
 ## [0.1.1] - 2026-12-25
 
 ### Fixed

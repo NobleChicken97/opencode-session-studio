@@ -1,6 +1,6 @@
 {
   "name": "opencode-session-studio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Session Studio for OpenCode Desktop: a hub for projects, sessions and subagents with custom icons, renaming, pinning, archiving and a session-naming skill.",
   "type": "module",
   "author": {
@@ -48,9 +48,6 @@
     "install:local": "node scripts/install.mjs",
     "pack:check": "npm pack --dry-run",
     "prepublishOnly": "npm test && npm run typecheck"
-  },
-  "dependencies": {
-    "@opencode/plugin": "^2.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
