@@ -1,8 +1,10 @@
 # Session Studio for OpenCode Desktop
 
-A project, session and subagent hub for OpenCode Desktop, with custom icons and colors, renaming, pinning, archiving, hiding, confirmed deletion, and a session-naming tool.
+[![npm version](https://img.shields.io/npm/v/opencode-session-studio)](https://www.npmjs.com/package/opencode-session-studio)
+[![CI](https://github.com/NobleChicken97/opencode-session-studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NobleChicken97/opencode-session-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Open source under the [MIT License](LICENSE): [GitHub](https://github.com/NobleChicken97/opencode-session-studio) · [npm](https://www.npmjs.com/package/opencode-session-studio)
+A project, session and subagent hub for OpenCode Desktop, with custom icons and colors, renaming, pinning, archiving, hiding, confirmed deletion, and a session-naming tool. Open source on [GitHub](https://github.com/NobleChicken97/opencode-session-studio) and [npm](https://www.npmjs.com/package/opencode-session-studio).
 
 Session Studio is an OpenCode plugin with two halves:
 
@@ -153,15 +155,20 @@ npm run pack:check       # npm pack --dry-run
 
 ### Publishing (maintainers)
 
-Release checks:
+Releases are published automatically by GitHub Actions when a `v*` tag is pushed. `.github/workflows/publish.yml` uses npm Trusted Publishing (GitHub OIDC) with `npm publish --provenance --access public`, so no npm token or OTP is stored in the repository. Configure `NobleChicken97/opencode-session-studio` + workflow `publish.yml` as a trusted publisher on npm before the first automated release.
+
+Before tagging:
 
 ```sh
 npm test
 npm pack --dry-run
-npm publish --access public
 ```
 
-Releases follow Semantic Versioning and Conventional Commits; update the version in `package.json`, `gui/plugin.toml` and `CHANGELOG.md` before publishing, then push an annotated `vX.Y.Z` tag and create a GitHub release.
+Releases follow Semantic Versioning and Conventional Commits; update the version in `package.json`, `gui/plugin.toml` and `CHANGELOG.md`, push an annotated `vX.Y.Z` tag, and create a GitHub release. The publish workflow verifies the tag matches `package.json`, runs the tests, and publishes with provenance. For a manual fallback:
+
+```sh
+npm publish --access public
+```
 
 ## License
 
