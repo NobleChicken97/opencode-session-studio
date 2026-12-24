@@ -1,0 +1,53 @@
+{
+  "name": "opencode-session-studio",
+  "version": "0.1.0",
+  "description": "Session Studio for OpenCode Desktop: a hub for projects, sessions and subagents with custom icons, renaming, pinning, archiving and a session-naming skill.",
+  "author": {
+    "name": "Arpan Goyal",
+    "email": "arpangoyal2005@gmail.com",
+    "url": "https://github.com/NobleChicken97"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NobleChicken97/opencode-session-studio.git"
+  },
+  "homepage": "https://github.com/NobleChicken97/opencode-session-studio#readme",
+  "bugs": {
+    "url": "https://github.com/NobleChicken97/opencode-session-studio/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-desktop",
+    "opencode-gui-plugin",
+    "session-manager",
+    "session-studio",
+    "projects",
+    "icons"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./gui-experimental": "./gui/plugin.toml",
+    "./rpc": "./src/rpc.ts"
+  },
+  "files": [
+    "src",
+    "gui",
+    "skill",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "install:local": "node scripts/install.mjs",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.6.7"
+  }
+}
