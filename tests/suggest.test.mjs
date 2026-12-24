@@ -103,6 +103,20 @@ test("localSuggestion derives a useful fallback name and icon", () => {
     assert.ok(result)
     assert.ok(PICK_ICONS.includes(result.icon), `icon ${result.icon} must be in PICK_ICONS`)
   }
+
+  const design = localSuggestion({
+    kind: "session",
+    currentName: "handoff",
+    firstPrompt: "Improve the UI layout and CSS theme",
+  })
+  assert.equal(design?.icon, "palette")
+
+  const game = localSuggestion({
+    kind: "session",
+    currentName: "handoff",
+    firstPrompt: "Build a fun game prototype",
+  })
+  assert.equal(game?.icon, "puzzle")
 })
 
 test("model error helpers classify quota, missing models and timeouts", () => {

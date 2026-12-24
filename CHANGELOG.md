@@ -4,6 +4,19 @@ All notable changes to Session Studio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-25
+
+### Fixed
+
+- Local suggestion fallback icon rules now use bundled picker icons: UI/design/theme prompts map to `palette` and game/play prompts map to `puzzle` (previously `pen-tool` and `gamepad-2` were not in `PICK_ICONS`, so they never matched). All 25 local icon rules now resolve to valid icons.
+- Strict TypeScript errors: typed the server RPC `kind` as `SuggestKind`, typed the naming helpers, and added a guarded `checked.error` branch in suggestion parsing.
+
+### Added
+
+- `tsconfig.json` and `npm run typecheck` (strict `tsc --noEmit`), wired into CI and both publish workflows.
+- Server contract tests importing `src/index.ts` and `src/rpc.ts` to verify plugin and RPC ids, schemas and icon enums.
+- Root `"type": "module"` with a `gui/package.json` CommonJS override, removing Node's module-type warnings while keeping the Desktop GUI files CommonJS.
+
 ## [0.1.0] - 2026-12-25
 
 Initial release of Session Studio for OpenCode Desktop.

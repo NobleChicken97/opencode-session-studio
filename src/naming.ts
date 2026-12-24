@@ -50,7 +50,7 @@ const QUOTES = new Set(['"', "'", "`", "\u201c", "\u201d", "\u2018", "\u2019"])
 
 const PRONOUN_WORDS = new Set(["it", "this", "that", "them", "those", "these", "me", "us", "stuff", "things", "thing", "everything"])
 
-function stripWrappingQuotes(value) {
+function stripWrappingQuotes(value: string): string {
   let text = value.trim()
   while (text.length >= 2) {
     const first = text[0]
@@ -64,7 +64,7 @@ function stripWrappingQuotes(value) {
   return text
 }
 
-function cutAtWordBoundary(text, maxChars) {
+function cutAtWordBoundary(text: string, maxChars: number): string {
   if (text.length <= maxChars) return text
   const cut = text.slice(0, maxChars)
   const space = cut.lastIndexOf(" ")
@@ -72,7 +72,12 @@ function cutAtWordBoundary(text, maxChars) {
 }
 
 /** Clean a title the assistant supplied: one line, no wrapping quotes, no trailing punctuation. */
-export function sanitizeSessionTitle(raw) {
+export type TitleValidation =
+  | { ok: true; title: string }
+  | { ok: false; title: string; error: string }
+
+/** Clean a title the assistant supplied: one line, no wrapping quotes, no trailing punctuation. */
+export function sanitizeSessionTitle(raw: unknown): string {
   if (typeof raw !== "string") return ""
   let text = raw
     .replace(/[\r\n\t]+/g, " ")
@@ -89,7 +94,7 @@ export function sanitizeSessionTitle(raw) {
 }
 
 /** Validate a title supplied through the name_session tool. */
-export function validateSessionTitle(raw) {
+export function validateSessionTitle(raw: unknown): TitleValidation {
   const title = sanitizeSessionTitle(raw)
   if (!title) {
     return { ok: false, title, error: "The title is empty. Use 2 to 7 descriptive words." }
@@ -111,13 +116,13 @@ export function validateSessionTitle(raw) {
 }
 
 /** True when an auto-generated title is worth replacing. */
-export function needsPolish(title) {
+export function needsPolish(title: unknown): boolean {
   const clean = sanitizeSessionTitle(title)
   if (!clean) return true
   return GENERIC_TITLES.has(clean.toLowerCase())
 }
 
-function stripLeadingFillers(text) {
+function stripLeadingFillers(text: string): string {
   let current = text.trim()
   for (let pass = 0; pass < 6; pass += 1) {
     let changed = false
@@ -133,7 +138,7 @@ function stripLeadingFillers(text) {
   return current
 }
 
-function preparePromptText(text) {
+function preparePromptText(text: unknown): string {
   if (typeof text !== "string") return ""
   let current = text
     .replace(/```[\s\S]*?```/g, " ")
@@ -149,7 +154,7 @@ function preparePromptText(text) {
   return current
 }
 
-function capitalizeFirst(text) {
+function capitalizeFirst(text: string): string {
   for (let index = 0; index < text.length; index += 1) {
     const char = text[index]
     if (/[a-zA-Z]/.test(char)) {
@@ -163,7 +168,7 @@ function capitalizeFirst(text) {
  * Derive a concise deterministic title from a user's first prompt.
  * Returns null when the prompt is too thin to improve on a generic title.
  */
-export function suggestTitleFromPrompt(text) {
+export function suggestTitleFromPrompt(text: unknown): string | null {
   const prepared = preparePromptText(text)
   if (!prepared) return null
   let current = stripLeadingFillers(prepared)
@@ -190,7 +195,7 @@ export function suggestTitleFromPrompt(text) {
   return candidate
 }
 
-function collectText(value, depth, out) {
+function collectText(value: any, depth: number, out: string[]): void {
   if (value == null || depth > 5) return
   if (typeof value === "string") {
     const trimmed = value.trim()
@@ -216,13 +221,13 @@ function collectText(value, depth, out) {
   if (!value.parts && !value.content && value.message) collectText(value.message, depth + 1, out)
 }
 
-function roleFromType(value) {
+function roleFromType(value: any): string {
   if (!value || typeof value !== "object" || typeof value.type !== "string") return ""
   const type = value.type.toLowerCase()
   return type === "user" || type === "assistant" || type === "system" ? type : ""
 }
 
-function messageRole(message) {
+function messageRole(message: any): string {
   if (!message || typeof message !== "object") return ""
   // Real Session.Message.User / client messages carry the role in `type` ("user", "assistant",
   // "system"), not in `role`.
@@ -242,8 +247,8 @@ function messageRole(message) {
   return ""
 }
 
-function messageText(message) {
-  const out = []
+function messageText(message: any): string {
+  const out: string[] = []
   if (!message || typeof message !== "object") return ""
   if (message.parts) collectText(message.parts, 0, out)
   if (message.content) collectText(message.content, 0, out)
@@ -260,20 +265,21 @@ function messageText(message) {
 }
 
 /** Messages from a context array or the wrappers a server may return: {messages}, {data}, {data:{messages}}. */
-function messageArray(messages) {
+function messageArray(messages: unknown): any[] {
   if (Array.isArray(messages)) return messages
   if (!messages || typeof messages !== "object") return []
-  if (Array.isArray(messages.messages)) return messages.messages
-  if (Array.isArray(messages.data)) return messages.data
-  if (messages.data && typeof messages.data === "object") {
-    if (Array.isArray(messages.data.messages)) return messages.data.messages
-    if (Array.isArray(messages.data.data)) return messages.data.data
+  const box = messages as Record<string, any>
+  if (Array.isArray(box.messages)) return box.messages
+  if (Array.isArray(box.data)) return box.data
+  if (box.data && typeof box.data === "object") {
+    if (Array.isArray(box.data.messages)) return box.data.messages
+    if (Array.isArray(box.data.data)) return box.data.data
   }
   return []
 }
 
 /** Return the first user message's text from a session context array or wrapper. */
-export function extractFirstUserText(messages) {
+export function extractFirstUserText(messages: unknown): string {
   for (const message of messageArray(messages)) {
     if (messageRole(message) !== "user") continue
     const text = messageText(message)
@@ -283,6 +289,6 @@ export function extractFirstUserText(messages) {
 }
 
 /** Derive a polished title from stored session messages. */
-export function suggestTitleFromMessages(messages) {
+export function suggestTitleFromMessages(messages: unknown): string | null {
   return suggestTitleFromPrompt(extractFirstUserText(messages))
 }

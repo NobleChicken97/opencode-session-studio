@@ -23,6 +23,7 @@ jobs:
           registry-url: https://npm.pkg.github.com
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm test
       - name: Publish scoped mirror to GitHub Packages
         env:

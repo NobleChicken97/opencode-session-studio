@@ -136,14 +136,14 @@ Separately, the server plugin subscribes to `session.renamed` events. When a new
 - The plugin makes no telemetry calls and uploads no session data on its own. The optional **Suggest name and icon** action calls the server-side RPC which sends the limited context described above to a free OpenCode model; if that fails or is rate-limited, a deterministic local fallback is used instead.
 - The plugin does not modify files inside your project folders.
 
-## Known limits (v0.1.0)
+## Known limits (v0.1.1)
 
 - The GUI plugin API is experimental and may change between OpenCode Desktop releases. `gui/plugin.toml` targets contract `1.22`; the plugin was exercised against OpenCode CLI 2.6.7 and OpenCode Desktop 1.1.1, including live hub rendering and interactions. The Desktop GUI half still needs first-run approval in Settings > Extensions > Plugins.
 - Before the GUI plugin first runs, OpenCode Desktop asks you to enable Session Studio and approve its `server-write` capability. Approval is tied to the hash of the plugin files, so editing or reinstalling local files may make Desktop ask again.
 - OpenCode Desktop does not let a plugin replace the native sidebar session letter avatar or set the native tab/sidebar row background colour. Custom session icons and row colours appear in the hub; project icons render natively. A session colour also appends an approximate coloured-dot marker to the native row's badge text (`Sessions.SetOwner` badge), which is the only per-session visual styling the API exposes.
 - Native pin badges and hide-from-list ownership are best-effort enhancements; if the host API refuses them, the hub continues to work.
 - No project deletion API exists, so Session Studio cannot delete projects.
-- Project pinning is not exposed in v0.1.0, and there are no project tags or groups yet.
+- Project pinning is not exposed in v0.1.1, and there are no project tags or groups yet.
 - Archive and hidden filters apply to sessions; hidden projects appear only under the Hidden filter.
 - The default project scope is active projects with root sessions; click the compact **Active (N)** sidebar toggle to switch to **All (N)** and see archived, empty or temp-path projects. Temp detection is a path heuristic (`Temp`/`tmp` in the project canonical path), not a semantic check.
 - The hub renders visible rows directly in one scroll column and is not virtualized yet, so very large histories (thousands of sessions) may feel slower; expanded subagent branches are capped at 20 rows with a `Show 50 more subagents` button.
@@ -153,6 +153,7 @@ Separately, the server plugin subscribes to `session.renamed` events. When a new
 
 ```sh
 npm test                 # node --test tests/*.test.mjs
+npm run typecheck        # strict tsc --noEmit over src/*.ts
 npm run build:icons      # regenerate gui/icon-data.js from gui/icons/*.svg
 npm run install:local    # copy the plugin and skill into ~/.config/opencode
 npm run pack:check       # npm pack --dry-run

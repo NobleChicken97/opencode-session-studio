@@ -15,6 +15,7 @@ import {
   isModelUnavailable,
   localSuggestion,
   parseSuggestion,
+  type SuggestKind,
 } from "./suggest.ts"
 
 const PLUGIN_ID = "session-studio"
@@ -121,7 +122,7 @@ export default Plugin.define({
       if (ctx.rpc && typeof ctx.rpc.register === "function") {
         rpcRegistration = await ctx.rpc.register(SessionStudioRpc, {
           suggest: async (input: any, context: any) => {
-            const kind = input && input.kind === "project" ? "project" : "session"
+            const kind: SuggestKind = input && input.kind === "project" ? "project" : "session"
             const currentName = input && typeof input.currentName === "string" ? input.currentName : ""
             const projectName = input && typeof input.projectName === "string" ? input.projectName : ""
             const sessionTitles = input && Array.isArray(input.sessionTitles)
